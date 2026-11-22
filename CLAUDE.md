@@ -20,6 +20,12 @@ DATABASE_URL, AUTH_SECRET, APP_URL, GROQ_API_KEY, GEMINI_API_KEY (optional), BRE
 - Header numbers (hearts/streak/xp) are a client component refreshed via `/api/me` + `regulus:refresh` event, because the root layout is not re-rendered on soft navigation.
 - Auth: argon2id, httpOnly session cookie `sid`, rate limits in `rate_limits` table, math captcha + honeypot, email verification only when a mail key exists.
 
+- Exception (approved by the owner): text read by search engines and link previews — page `description`/`keywords` (`lib/site.js`) and the share image (`app/opengraph-image.js`) — uses the **standard** Uzbek spelling (o'zbek, o'rganish) that people type into Google/Yandex. Everything visible in the app stays Turkish-style.
+
+## Search & sharing
+- `app/robots.js`, `app/sitemap.js` (public pages only), `app/icon.svg`, `app/apple-icon.js`, `app/manifest.js`, `app/opengraph-image.js` (Regi share card). Site address comes from `VERCEL_PROJECT_PRODUCTION_URL` (switches to the custom domain automatically) or `APP_URL`.
+- Vercel marks `*.vercel.app` addresses `noindex`; real search visibility needs a custom domain (e.g. regulus.uz), then submit `/sitemap.xml` in Google Search Console and Yandex Webmaster.
+
 ## Design (night-sky theme + mascot)
 - Mascot: **Regi**, a lion cub with a crown and star-tipped tail (`app/components/Regi.js`, pure SVG; moods: happy, wave, cheer, sad, think, sleep, shy). Shown on landing, lesson path, player, auth forms, tutor, empty states.
 - One stylesheet: `app/globals.css` (tokens at the top; dark sky background, white chunky cards, 3D pressable buttons). Fonts are self-hosted via `@fontsource-variable/fredoka` (display) and `nunito` (body); CSP allows only `font-src 'self'`.

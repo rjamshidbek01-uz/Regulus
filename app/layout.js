@@ -7,8 +7,17 @@ import LogoutButton from "./components/LogoutButton";
 import Stats from "./components/Stats";
 import { NavLinks, TabBar } from "./components/Nav";
 import HelpBubble from "./components/HelpBubble";
+import { SITE_URL, SEO_DESCRIPTION, SEO_KEYWORDS } from "../lib/site";
 
-export const metadata = { title: "Regulus — İngliz tilini özbek tilida örganing", description: "İngliz tilini özbek tilida, kiçik darslar bilan örganing." };
+export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Regulus — İngliz tilini özbek tilida örganing", template: "%s" },
+  description: SEO_DESCRIPTION,
+  keywords: SEO_KEYWORDS,
+  applicationName: "Regulus",
+  openGraph: { type: "website", siteName: "Regulus", locale: "uz_UZ", title: "Regulus — ingliz tilini o'zbek tilida o'rganing", description: SEO_DESCRIPTION, url: "/" },
+  twitter: { card: "summary_large_image", title: "Regulus — ingliz tilini o'zbek tilida o'rganing", description: SEO_DESCRIPTION },
+};
 export const viewport = { width: "device-width", initialScale: 1, themeColor: "#0b1034" };
 
 export default async function RootLayout({ children }) {

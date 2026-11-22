@@ -1,4 +1,4 @@
-export const metadata = { title: "Haqida — Regulus" };
+export const metadata = { title: "Haqida — Regulus", description: "Regulus haqida: ingliz tilini o'zbek tilida o'rganish platformasi qanday ishlaydi — 80 bo'lim, 240 dars, lug'at, AI ustoz. Yaratuvchilar va bog'lanish.", alternates: { canonical: "/about" } };
 
 const crew = [
   ["Jamshidbek Rustamjanov", "https://t.me/jamshidbekrustamjanov", "@jamshidbekrustamjanov"],

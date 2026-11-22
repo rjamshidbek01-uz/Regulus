@@ -13,6 +13,8 @@ const feats = [
   ["flame", "#ff8a3d", "#c9601a", "Kunlik odat", "Ketma-ket kunlar va tajriba ballari sizni har kuni qaytarib keladi."],
 ];
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default async function Welcome() {
   if (await currentUser().catch(() => null)) redirect("/learn");
   return (
